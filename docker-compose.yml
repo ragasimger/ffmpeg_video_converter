@@ -1,0 +1,28 @@
+services:
+  video-converter:
+    platform: linux/amd64 # Forces Intel mode on Apple Silicon via Rosetta
+    build: .
+    ports:
+      - "9001:9000"
+    volumes:
+      - .:/app
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2'
+    #       memory: 512M
+    #     reservations:
+    #       cpus: '0.25'
+    #       memory: 128M
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '4'
+    #       memory: 4000M
+    #     reservations:
+    #       cpus: '0.25'
+    #       memory: 128M
